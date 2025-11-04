@@ -1,0 +1,49 @@
+1. Diferença entre container e máquina virtual:
+A principal diferença é que a máquina virtual simula um sistema operacional inteiro, enquanto o container compartilha o sistema operacional do host.
+Na VM, cada sistema precisa de um SO próprio, o que consome mais memória e processamento. Já o container é mais leve, inicializa rapidinho e só “isola” o que a aplicação precisa pra rodar.
+
+2. Kernel compartilhado:
+O kernel compartilhado é o núcleo do sistema operacional que todos os containers usam juntos. Ele é importante porque é ele que gerencia as comunicações com o hardware, memória, processos, etc.
+Graças a esse compartilhamento, os containers conseguem ser super leves e rápidos, já que não precisam ter um kernel próprio como as máquinas virtuais.
+
+3. Principais namespaces e suas funções:
+Os namespaces servem pra isolar os recursos do sistema pra cada container. Os principais são:
+
+PID: separa os processos, pra que um container não veja os processos do outro.
+
+NET: cria uma rede isolada, com IPs e interfaces diferentes pra cada container.
+
+MNT (mount): controla os sistemas de arquivos que cada container pode acessar.
+
+UTS: separa o nome do host e domínio, permitindo que cada container tenha o seu.
+
+IPC: isola a comunicação entre processos (memória compartilhada, semáforos, etc.).
+
+USER: separa os usuários e permissões dentro dos containers.
+
+4. O que são Cgroups e como ajudam:
+Cgroups (Control Groups) são uma forma de controlar o quanto de CPU, memória e outros recursos cada container pode usar.
+Eles evitam que um container “ganancioso” consuma tudo e acabe travando o sistema. É tipo colocar um limite pra cada um não ultrapassar o que precisa.
+
+5. Vantagem e desvantagem dos containers:
+
+Vantagem: são leves, rápidos pra iniciar e fáceis de mover entre ambientes.
+
+Desvantagem: como compartilham o mesmo kernel, têm menos isolamento e segurança comparado com uma VM.
+
+Parte 2 – Situações práticas
+
+a) Três aplicações usando a porta 80:
+Isso causaria um conflito de porta, porque só um processo pode escutar a mesma porta na mesma máquina. Ou seja, uma das aplicações funcionaria e as outras duas dariam erro.
+
+b) Como containers resolvem isso:
+Cada container tem seu próprio ambiente de rede isolado, então cada um pode usar a porta 80 sem conflito. O Docker faz um mapeamento de porta, tipo:
+
+Nginx → porta 8080:80
+
+Java → porta 8081:80
+
+.NET → porta 8082:80
+Assim, todas rodam ao mesmo tempo sem brigar por porta.
+
+Limitar memória e CPU de um container:
